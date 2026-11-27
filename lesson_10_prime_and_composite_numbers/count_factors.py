@@ -21,7 +21,7 @@ if __name__ == "__main__":
         (1, 1, "Minimum boundary N=1 (single factor)"),
         (2, 2, "Smallest prime number (1, 2)"),
         (3, 2, "Small odd prime number (1, 3)"),
-        (4, 3, "Smallest Composite square (1, 2, 4)"),
+        (4, 3, "Smallest composite square (1, 2, 4)"),
         (17, 2, "Medium prime number (1, 17)"),
         (36, 9, "Composite square with odd factor count (1, 2, 3, 4, 6, 9, 12, 18, 36)"),
         (49, 3, "Square of a prime (1, 7, 49)"),
@@ -34,4 +34,5 @@ if __name__ == "__main__":
         status = "PASS" if actual == expected else "FAIL"
         display_n = f"{n_val:,}"
         print(f"[{status}] N={display_n:<15} | Expected: {expected:<2} | Got: {actual:<2} | {note}")
+
         

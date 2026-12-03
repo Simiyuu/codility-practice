@@ -80,3 +80,44 @@ if __name__ == "__main__":
     assert elapsed < 0.1, f"Too slow for N=100,000: {elapsed:.4f}s"
 
     print(f"All assertions and 200 differential tests passed! (100k runtime: {elapsed * 1000:.2f} ms)")
+
+"""
+==================================================================================================
+CODE-BY-CODE WALKTHROUGH: a = [3, 8, 9, 7, 6], k = 3
+Expected Output: [9, 7, 6, 3, 8]
+==================================================================================================
+
+# SETUP (Before the loop starts):
+n = len(a)                                  # Array length n = 5
+if n == 0:                                  # False (5 != 0), safe from ZeroDivisionError
+    return []
+rotated = [0] * n                           # Pre-allocates 5 slots: [0, 0, 0, 0, 0]
+
+# --- PASS 1: i = 0 (Value a[0] = 3) ---
+for i in range(n):                          # Enters loop with i = 0
+    new_index = (0 + 3) % 5                 # 3 % 5 = 3
+    rotated[3] = a[0]                       # Places 3 at index 3 -> [0, 0, 0, 3, 0]
+
+# --- PASS 2: i = 1 (Value a[1] = 8) ---
+for i in range(n):                          # New index i = 1
+    new_index = (1 + 3) % 5                 # 4 % 5 = 4
+    rotated[4] = a[1]                       # Places 8 at index -> [0, 0, 0, 3, 8]
+
+# --- PASS 3: i = 2 (Value a[2] = 9) ---
+for i in range(n):                          # New index i = 2
+    new_index = (2 + 3) % 5                 # 5 % 5 = 0 (wraps past end back to index 0!)
+    rotated[0] = a[2]                       # Places 9 at index 0 -> [9, 0, 0, 3, 8]
+
+# --- PASS 4: i = 3 (Value a[3] = 7) ---
+for i in range(n):                          # New index i = 3
+    new_index = (3 + 3) % 5                 # 6 % 5 = 1
+    rotated[1] = a[3]                       # Places 7 at index 1 -> [9, 7, 0, 3, 8]
+
+# --- PASS 5: i = 4 (Value a[4] = 6)
+for i in range(n):                          # Final index i = 4
+    new_index = (4 + 3) % 5                 # 7 % 5 = 2
+    rotated[2] = a[4]                       # Places 6 at index 2 -> [9, 7, 6, 3, 8]
+
+# LOOP ENDS (All 5 elements mapped directly in 0(N) time):
+return rotated                              # Returns [9, 7, 6, 3, 8]
+"""

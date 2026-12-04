@@ -17,7 +17,15 @@ def frog_river_one_oracle(x: int, a: list[int]) -> int:
     #            and return `second` immediately.
 
     # TODO 4: If the loop ends without covering 1..x, return `-1`.
-    pass
+    required = set(range(1, x + 1))
+    seen = set()
+
+    for second, pos in enumerate(a):
+        seen.add(pos)
+        if required.issubset(seen):
+            return second
+        
+    return -1
 
 def frog_river_one_optimal(x: int, a: list[int]) -> int:
     """
@@ -65,4 +73,3 @@ if __name__ == "__main__":
     assert elapsed < 0.1, f"Too slow for N=100,000: {elapsed:.4f}s"
 
     print(f"All assertions and 200 differential tests passed! (100k runtime: {elapsed * 1000:.2f} ms)")
-    

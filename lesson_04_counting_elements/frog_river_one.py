@@ -42,7 +42,15 @@ def frog_river_one_optimal(x: int, a: list[int]) -> int:
     #         c) Check `if len(covered) == x:` and return `second` immediately. 
 
     # TODO 4: If the loop finishes without `len(covered)` reaching `x`, return `-1`.
-    pass
+    covered = set()
+
+    for second, pos in enumerate(a):
+        if 1 <= pos <= x:
+            covered.add(pos)
+            if len(covered) == x:
+                return second
+
+    return -1
 
 if __name__ == "__main__":
     # 1. Deterministic edge cases (Codility correctness suite)

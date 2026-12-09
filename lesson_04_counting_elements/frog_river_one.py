@@ -81,3 +81,57 @@ if __name__ == "__main__":
     assert elapsed < 0.1, f"Too slow for N=100,000: {elapsed:.4f}s"
 
     print(f"All assertions and 200 differential tests passed! (100k runtime: {elapsed * 1000:.2f} ms)")
+
+"""
+=======================================================================================
+PASS-BY-PASS CODE WALKTHROUGH: frog_river_one_optimal(x=5, a=[1, 3, 1, 4, 2, 3, 5, 4])
+=======================================================================================
+Goal: Find the earliest second (index) when every position 1..5 has at least one leaf.
+
+Initial State:
+   x = 5
+   covered = set()  # Tracks unique valid river positions covered so far
+
+--- PASS 1: second = 0, pos = 1 ---
+   1. Guard check: 1 <= 1 <= 5 -> True
+   2. covered.add(1) -> covered becomes {1}
+   3. len(covered) == 1 (target is 5) -> continue
+
+--- PASS 2: second = 1, pos = 3 ---
+   1. Guard check: 1 <= 3 <= 5 -> True
+   2. covered.add(3) -> covered becomes {1, 3}
+   3. len(covered) ==  2 (target is 5) -> continue
+
+--- PASS 3: second = 2, pos = 1 (Duplicate leaf) ---
+   1. Guard check: 1 <= 1 <= 5 -> True
+   2. covered.add(1) -> 1 is already in set; covered stays {1, 3}
+   3. len(covered) == 2 (target is 5) -> continue
+
+--- PASS 4: second = 3, pos = 4 ---
+   1. Guard check: 1 <= 4 <= 5 -> True
+   2. covered.add(4) -> covered becomes {1, 3, 4}
+   3. len(covered) == 4 (target is 5) -> continue
+
+--- PASS 5: second = 4, pos = 2 ---
+   1. Guard check: 1 <= 2 <= 5 -> True
+   2. covered.add(2) -> covered becomes {1, 2, 3, 4}
+   3. len(covered) == 4 (target is 5) -> continue
+
+--- PASS 6: second = 5, pos = 3 (Duplicate leaf) ---
+   1. Guard check: 1 <= 3 <= 5 -> True
+   2. covered.add(3) -> 3 is already in set; covered stays {1, 2, 3, 4}
+   3. len(covered) == 4 (target is 5) -> continue
+
+--- PASS 7: second = 6, pos = 5 (Bridge complete) ---
+   1. Guard check: 1 <= 5 <= 5 -> True
+   2. covered.add(5) -> covered becomes {1, 2, 3, 4, 5}
+   3. len(covered) == 5 == x -> True!
+   4. Immediately return second = 6 (Pass 8 at second = 7 is never reached).
+
+Complexity & Edge-Case Summary:
+  - Time Complexity: O(N) - single pass over `a`; set `.add()` and `len()` run in 0(1).
+  - Space Complexity: O(X) - `covered` holds at most `x` distinct integers.
+  - Impossible Crossing: If `N < X` or any position in 1..X never receives a leaf,
+    the loop exists without `len(covered) == x` and returns -1
+================================================================================================================================
+"""

@@ -6,85 +6,84 @@ def solution(N):
 
     while N > 0:
         if N & 1:
-            if seen_one:
+            if seen_one: 
                 max_gap = max(max_gap, current_gap)
-            seen_one = True
+            seen_one = True 
             current_gap = 0
         elif seen_one:
             current_gap += 1
+        N >>= 1 
 
-        N >>= 1
-    
     return max_gap
 
 """
-def solution(164):              # N = 164 (10100100) -> expects 2
-    max_gap = 0                 # Longest closed gap found so far
-    current_gap = 0             # Zeros counted in active gap
-    seen_one = False            # False until first 1 (skips trailing 0s)
+def solution(164):                  # 164 = 10100100 -> 2
+    max_gap = 0                     # best gap = 0
+    current_gap = 0                 # active 0s = 0
+    seen_one = False                # no 1 seen yet
 
-    # --- PASS 1: N = 164 (10100100) ---
-    while 164 > 0:              # True
-        if 164 & 1:             # 10100100 & 1 = 0 -> False
-        elif seen_one:          # False (no 1 seen yet, skip 0)
-        N >> 1                  # 10100100 >> 1 = 1010010 (N = 82)
+    # PASS 1: N = 164 (10100100)
+    while 164 > 0:                  # True
+        if 164 & 1:                 # last bit 0 -> False
+        elif seen_one:              # False -> skip 0
+        N >>= 1                     # 1010010 (82)
 
-    # --- PASS 2: N = 82 (1010010) ---
-    while 82 > 0:               # True
-        if 82 & 1:              # 1010010 & 1 = 0 -> False
-        elif seen_one:          # False (no 1 seen yet, skip 0)
-        N >>= 1                 # 1010010 >> 1 = 101001 (N = 41)
+    # PASS 2: N = 82 (1010010)
+    while 82 > 0:                   # True
+        if 82 & 1:                  # last bit 0 -> False
+        elif seen_one:              # False -> skip 0
+        N >>= 1                     # 101001 (41)
 
-    # --- PASS 3: N = 41 (101001) ---
-    while 42 > 0:               # True
-        if 42 & 1:              # 101001 & 1 = 1 -> True
-            if seen_one:        # False (first 1, no gap to close)
-            seen_one = True     # seen_one = True (gap scanning ON)
-            current_gap = 0     # current_gap = 0
-        N >>= 1                 # 101001 >> 1 = 10100 (N = 20)
+    # PASS 3: N = 41 (101001)
+    while 41 > 0:                   # True
+        if 41 & 1:                  # last bit 1 -> True
+            if seen_one:            # False (1st 1)
+            seen_one = True         # start counting
+            current_gap += 1        # active 0s = 0
+        N >>= 1                     # 10100 (20)
 
-    # --- PASS 4: N = 20 (10100) ---
-    while 20 > 0:               # True
-        if 20 & 1:              # 10100 & 1 = 0 -> False
-        elif seen_one:          # True (inside open gap)
-            current_gap += 1    # 0 + 1 -> current_gap = 1
-        N >>= 1                 # 10100 >> 1 = 1010 (N = 10)
+    # PASS 4: N = 20 (10100)
+    while 20 > 0:                   # True
+        if 20 & 1:                  # last bit 0 -> False
+        elif seen_one:              # True -> count 0
+            current_gap += 1        # active 0s = 1
+        N >>= 1                     # 1010 (10)
 
-    # --- PASS 5: N = 10 (1010) --
-    while 10 > 0:               # True
-        if 10 & 1:              # 1010 & 1 = 0 -> False
-        elif seen_one:          # True (inside open gap)
-            current_gap += 1    # 1 + 1 -> current_gap = 2
-        N >>= 1                 # 1010 >> 1 = 101 (N = 5)
+    # PASS 5: N = 10 (1010)
+    while 10 > 0:                   # True
+        if 10 & 1:                  # last bit 0 -> False
+        elif seen_one:              # True -> count 0
+            current_gap += 1        # active 0s = 1
+        N >>= 1                     # 101 (5)
 
-    # --- PASS 6: N = 5 (101) ---
-    while 5 > 0:                # True
-        if 5 & 1:               # 101 & 1 = 1 -> True
-            if seen_one:        # True -> closes gap of 2
-                max_gap = max(0, 2) # max_gap = 2
-            seen_one = True     # seen_one = True
-            current_gap = 0     # Reset -> current_gap = 0
-        N >>= 1                 # 101 >> 1 = 10 (N = 2)
+    # PASS 6: N = 5 (101)
+    while 5 > 0:                    # True
+        if 5 & 1:                   # last bit 1 -> True
+            if seen_one:            # True -> close gap
+                max_gap = max(0, 2) # best gap = 2
+            seen_one = True         # still True
+            current_gap = 0         # reset = 0
+        N >>= 1                     # 10 (2)
 
-    # --- PASS 7: N = 2 (10) ---
-    while 2 > 0:                # True 
-        if 2 & 1:               # 10 & 1 = 0 -> False
-        elif seen_one:          # True (inside open gap)
-            current_gap += 1    # 0 + 1 -> current_gap = 1
-        N >>= 1                 # 10 >> 1 = 1 (N = 1)
+    # PASS 7: N = 2 (10)
+    while 2 > 0:                    # True
+        if 2 & 1:                   # last bit 0 -> False
+        elif seen_one:              # True -> count 0
+            current_gap += 1        # active 0s = 1
+        N >>= 1                     # 1 (1)
 
-    # --- PASS 8: N = 1 (1) ---
-    while 1 > 0:                # True
-        if 1 & 1:               # 1 & 1 = 1 -> True
-            if seen_one:        # True -> closes gap of 1
-                max_gap = max(2, 1)  # max_gap stays 2
-            seen_one = True     # seen_one = True
-            current_gap = 0     # Reset -> current_gap = 0
-        N >>= 1                 # 1 >> 1 = 0 (N = 0)
+    # PASS 8: N = 1 (1)
+    while 1 > 0:                    # True
+        if 1 & 1:                   # last bit 1 -> True
+            if seen_one:            # True -> close gap
+                max_gap = max(2, 1) # best gap stays 2
+            seen_one = True         # still True
+            current_gap = 0         # reset = 0
+        N >>= 1                     # 0 (0)
 
-    # --- LOOP ENDS (N == 0, O(log N) time | O(1) space) ---
-    while 0 > 0:                # False (exit loop)
-    return max_gap              # Return 2
+    # END: N = 0
+    while 0 > 0:                    # False -> stop
+    return max_gap                  # return 2
 """
 
 assert solution(164) == 2
@@ -97,3 +96,4 @@ assert solution(1041) == 5
 assert solution(1) == 0
 assert solution(2147483647) == 0
 assert solution(1073741825) == 29
+print("OK")

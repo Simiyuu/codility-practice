@@ -87,6 +87,91 @@ def solution(164):                  # 164 = 10100100 -> 2
         return max_gap               # returns 2
 """
 
+"""
+def solution(529):                   # 529 = 1000010001
+    max_gap = 0                      # Longest closed gap; starts at 0
+    current_gap = 0                  # Active zero count; starts at 0
+    seen_one = False                 # No '1' bit seen yet
+
+    # --- PASS 1: N = 529 ---
+    while N > 0:                     # 529 > 0 -> True
+        if N & 1:                    # 529 & 1 = 1 -> True (first '1')
+            if seen_one:             # False -> skip max_gap update
+            seen_one = True          # First '1' seen -> start tracking 
+            current_gap = 0          # Reset active gap to 0
+        N >>= 1                      # 529 >> 1 = 264 (100001000)
+
+    # --- PASS 2: N = 264 ---
+    while N > 0:                     # 264 > 0 -> True
+        if N & 1:                    # 264 & 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 0 + 1 = 1
+        N >>= 1                      # 264 >> 1 132 (10000100)
+
+    # --- PASS 3: N = 132 ---
+    while N > 0:                     # 132 > 0 -> True
+        if N & 1:                    # 132 & 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 1 + 1 = 2
+        N >>= 1                      # 132 >> 1 = 66 (1000010)
+
+    # --- PASS 4: N = 66 ---
+    while N > 0:                     # 66 > 0 -> True
+        if N & 1:                    # 66 & 1 = 0 -> False
+        elif seen_one:               # 3 True -> inside a gap
+            current_gap += 1         # 2 + 1 = 3
+        N >>= 1                      # 66 >> 1 = 33 (100001)
+
+    # --- PASS 5: N = 33 ---
+    while N > 0:                     # 33 > 0 -> True
+        if N & 1:                    # 33 & 1 = 1 -> True (closes gap 1)
+            if seen_one:             # True -> gap closed!
+                max_gap = max(0, 3)  # max(0, 3) = 3
+            seen_one = True          # Remains True
+            current_gap = 0          # Reset active gap to 0
+        N >>= 1                      # 33 >> 1 = 16 (10000)
+
+    # --- PASS 6: N = 16 ---
+    while N > 0:                     # 16 > 0 -> True
+        if N & 1:                    # 16 & 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 0 + 1 = 1
+        N >>= 1                      # 16 >> 1 = 8 (1000)
+
+    # --- PASS 7: N = 8 ---
+    while N > 0:                     # 8 > 0 -> True
+        if N & 1:                    # 8 7 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 1 + 1 = 2
+        N >>= 1                      # 8 >> 1 = 4 (100)
+
+    # --- PASS 8: N = 4 ---
+    while N > 0:                     # 4 > 0 -> True
+        if N & 1:                    # 4 & 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 2 + 1 = 3
+        N >>= 1                      # 4 >> 1 = 2 (10)
+
+    # --- PASS 9: N = 2 ---
+    while N > 0:                     # 2 > 0 -> True
+        if N & 1:                    # 2 & 1 = 0 -> False
+        elif seen_one:               # True -> inside a gap
+            current_gap += 1         # 3 + 1 = 4
+        N >>= 1                      # 2 >> 1 = 1 (1)
+
+    # --- PASS 10: N = 1 ---
+    while N > 0:                     # 1 > 0 -> True
+        if N & 1:                    # 1 & 1 = 1 -> True (closes gap 2)
+            if seen_one:             # True -> gap closed!
+                max_gap = max(3, 4)  # max(3, 4) = 4
+            seen_one = True          # Remains True
+            current_gap = 0          # Reset active gap to 0
+        N >>= 1                      # 1 >> 1 = 0 (loop exists!)
+
+    # --- FINAL STEP (After the loop ends): ---
+    return max_gap                   # 1 >> 1 = 0 (loop exists!)
+"""
+
 if __name__ == "__main__":
     cases = [
         (1, 0),                      # 1 (single 1, no gap)

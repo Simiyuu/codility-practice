@@ -50,6 +50,34 @@ for num in A:                                               # Reads index 3 -> n
 return 1                                                    # All 4 valid & unique -> permutation!
 """
 
+"""
+=======================================================================================
+CODE-BY-CODE WALKTHROUGH #2: A = [2, 2, 2, 4] (Expect Output: 0)
+Sum-trap key: sum(A) = 10 == 1+2+3+4, yet duplicate 2 breaks permutation!
+=======================================================================================
+
+# SETUP (Before the loop starts):
+n = len(A)                                                  # len(A) = 4 -> n = 4 (valid range: 1..4)
+seen = set()                                                # Tracks seen numbers; starts as {}
+
+# --- PASS 1: num = 2 ---
+for num in A:                                               # Reads index 0 -> num = 2
+    if num < 1 or num > n:                                  # 2 < 1 (False) or 2 > 4 (False) -> skip
+    if num in seen:                                         # 2 in {} -> False -> skip
+    seen.add(num)                                           # seen becomes {2}
+
+# --- PASS 2: num = 2 ---
+for num in A:                                               # Reads index 1 -> num = 2 (duplicate!)
+    if num < 1 or num > n:                                  # 2 < 1 (False) or 2 > 4 (False) -> skip
+    if num in seen:                                         # 2 in {2} -> True!
+        return 0                                            # Early exit -> NOT a permutation!
+
+# --- REMAINING ELEMENTS (indices 2 & 3: 2, 4) NEVER CHECKED ---
+
+# --- FINAL STEP (Loop exited early in Pass 2): ---
+# return 1 is never reached -> final output is 0
+"""
+
 if __name__ == "__main__":
     assert solution([1]) == 1
     assert solution([2]) == 0

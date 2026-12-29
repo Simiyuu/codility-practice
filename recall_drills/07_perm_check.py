@@ -12,6 +12,44 @@ def solution(A):
 
     return 1
 
+"""
+=======================================================================================
+CODE-BY-CODE WALKTHROUGH A = [4, 1, 3, 2] (Expected Output: 1)
+Rule key: permutation iff all values satisfy 1 <= num <= n and are unique
+=======================================================================================
+
+# SETUP (Before the loop starts):
+n = len(A)                                                  # len(A) = 4 -> n = 4 (valid range: 1..4)
+seen = set()                                                # Tracks seen numbers; starts as {}
+
+# ---PASS 1: num = 4 ---
+for num in A:                                               # Reads index 0 -> num = 4
+    if num < 1 or num > n:                                  # 4 < 1 (False) or 4 > 4 (False) -> skip
+    if num in seen:                                         # 4 in {} -> False -> skip
+    seen.add(num)                                           # seen becomes {4}
+
+# --- PASS 2: num = 1 ---
+for num in A:                                               # Reads index 1 -> num = 1
+    if num < 1 or num > n:                                  # 1 < 1 (False) or 1 > 1 (False) -> skip
+    if num in seen:                                         # 1 in {4} -> False -> skip
+    seen.add(num)                                           # seen becomes {4, 1}
+
+# --- PASS 3: num = 3 ---
+for num in A:                                               # Reads index 2 -> num = 3
+    if num < 1 or num > n:                                  # 3 < 1 (False) or 3 > 1 (False) -> skip
+    if num in seen:                                         # 3 in {4, 1} -> False -> skip
+    seen.add(num)                                           # seen becomes {4, 1, 3}
+
+# --- PASS 4: num = 2 ---
+for num in A:                                               # Reads index 3 -> num = 2
+    if num < 1 or num > n:                                  # 2 < 1 (False) or 2 > 4 (False) -> skip
+    if num in seen:                                         # 2 in {4, 1, 3} -> False -> skip
+    seen.add(num)                                           # seen becomes {4, 1, 3, 2}
+
+# --- FINAL STEP (After the loop ends): ---
+return 1                                                    # All 4 valid & unique -> permutation!
+"""
+
 if __name__ == "__main__":
     assert solution([1]) == 1
     assert solution([2]) == 0

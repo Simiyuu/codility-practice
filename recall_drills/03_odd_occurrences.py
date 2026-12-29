@@ -48,6 +48,40 @@ for num in A:                                    # Reads index 6 -> fourth 9
 return unpaired                                  # Returns 7 (0111) - the only unpaired element left
 """
 
+"""
+==============================================================================
+CODE-BY-CODE WALKTHROUGH #2: A = [5, 2, 5, 2, 5] (Expected Output: 5)
+Binary Key: 5 = 0101 | 2 = 0010
+==============================================================================
+
+# SETUP (Before the loop starts):
+unpaired = 0                                     # XOR accumulator starts at 0 (Binary: 0000)
+
+# --- PASS 1: num = 5 (Binary: 0101) ---
+for num in A:                                    # Reads index 0 -> num = 5
+    unpaired ^= num                              # 0000 ^ 0101 = 0101 (Decimal: 5)
+
+# --- PASS 2: num = 2 (Binary: 0010) ---
+for num in A:                                    # Reads index 1 -> num = 2
+    unpaired ^= num                              # 0101 ^ 0010 = 0111 (Decimal: 7)
+
+# --- PASS 3: num = 5 (Binary: 0101) ---
+for num in A:                                    # Reads index 2 -> num = 5
+    unpaired ^= num                              # 0111 ^ 0101 = 0010 (Decimal: 2 -> first 5s cancelled!)
+
+# --- PASS 4: num = 2 (Binary: 0010) ---
+for num in A:                                    # Reads index 3 -> num = 2
+    unpaired ^= num                              # 0010 ^ 0010 = 0000 (Decimal: 0 -> 2s cancelled!)
+
+# --- PASS 5: num = 5 (Binary: 0101) ---
+for num in A:                                    # Reads index 4 -> third 5
+    unpaired ^= num                              # 0000 ^ 0101 = 0101 (Decimal: 5 -> odd 5 remains!)
+
+# --- FINAL STEP (After the loop ends): ---
+return unpaired                                  # Returns 5
+
+"""
+
 if __name__ == "__main__":
     assert solution([9, 3, 9, 3, 9, 7, 9]) == 7         # Codility example (4x 9 cancels in 2 pairs)
     assert solution([42]) == 42                         # single element

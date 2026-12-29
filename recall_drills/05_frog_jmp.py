@@ -16,6 +16,16 @@ def solution(10, 85, 30):                  # X = 10, Y = 85, D = 30 -> 3
     return jumps                           # 3 (10 + 3 * 30 = 100 >= 85)
 """
 
+"""
+def solution(10, 70, 30):                  # X = 10, Y = 70, D = 30 -> 2 (exact landing)
+    distance = 70 - 10                     # distance = 60
+    if distance == 0:                      # 60 == 0 -> False (need to jump)
+
+    jumps = (60 + 30 - 1) // 30            # 89 // 30 -> 2 (no -1 would give 90 // 30 = 3!)
+    return jumps                           # 2 (10 + 2 * 30 = 70, exact!)
+
+"""
+
 if __name__ == "__main__":
     assert solution(10, 85, 30) == 3
     assert solution(10, 10, 30) == 0 

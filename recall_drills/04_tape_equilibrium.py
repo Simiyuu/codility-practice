@@ -56,6 +56,51 @@ for num in a[:-1]:                                             # Last item in sl
 return int(min_diff)
 """
 
+"""
+================================================================================================
+CODE-BY-CODE WALKTHROUGH #2: A = [-10, 5, -2, 8, -3] (Expected Output: 4)
+Split key: P = i + 1 | range(len(A) - 1) = range(4) -> i in [0, 1, 2, 3]
+================================================================================================
+
+# SETUP (Before the loop starts):
+total_sum = sum(A)                                               # -10 + 5 - 2 + 8 - 3 = -2
+left_sum = 0                                                     # Left side starts empty (0)
+min_diff = float("inf")                                          # Starts at inf so first diff wins
+
+# --- PASS 1: P = 1 | i = 0 | [-10] | [5, -2, 8, -3] ---
+for i in range(4):                                               # i = 0 -> A[0] = -10
+    left_sum += A[0]                                             # 0 + (-10) = -10
+    right_sum = total_sum - left_sum                             # -2 - (-10) = 8
+    current_diff = abs(left_sum - right_sum)                     # abs(-10 - 8) = abs(-18) = 18
+    min_diff = min(min_diff, current_diff)                       # min(inf, 18) = 18
+
+# --- PASS 2: P = 2 | i = 1 | [-10, 5] | [-2, 8, -3] ---
+for i in range(4):                                               # i = 1 -> A[1] = 5
+    left_sum += A[1]                                             # -10 + 5 = -5
+    right_sum = total_sum - left_sum                             # -2 - (-5) = 3
+    current_diff = abs(left_sum - right_sum)                     # abs(-5 - 3) = abs(-8) = 8
+    min_diff = min(min_diff, current_diff)                       # min(18, 8) = 8
+
+# --- PASS 3: P = 3 | i = 2 | [-10, 5, -2] | [8, -3] ---
+for i in range(4):                                               # i = 2 -> A[2] = -2
+    left_sum += A[2]                                             # -5 + (-2) = -7
+    right_sum = total_sum - left_sum                             # -2 - (-5) = 3
+    current_diff = abs(left_sum - right_sum)                     # abs(-7 - 5) = abs(-12) = 12
+    min_diff = min(min_diff, current_diff)                       # min(8, 12) = 8 (stays 8!)
+
+# --- PASS 4: P = 4 | i = 3 | [-10, 5, -2, 8] | [-3] ---
+for i in range(4):                                               # i = 3 -> A[3] = 8
+    left_sum += A[2]                                             # -5 + (-2) = -7
+    right_sum = total_sum - left_sum                             # -2 - (-7) = 5
+    current_diff = abs(left_sum - right_sum)                     # abs(1 - (-3)) = abs(4) = 4
+    min_diff = min(min_diff, current_diff)                       # min(8, 4) = 4 (new best!)
+
+# --- LOOP ENDS (i = 4 skipped so [-3] keeps right side non-empty) ---
+
+# --- FINAL STEP (After the )
+
+"""
+
 if __name__ == "__main__":
     assert solution([3, 1, 2, 4, 3]) == 1                      # Codility example (cut at P = 3)
     assert solution([-1000, 1000]) == 2000                     # min length N = 2, extreme values

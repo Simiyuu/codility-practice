@@ -9,6 +9,8 @@ def solution(A):
 
     return expected_sum - actual_sum 
 
+
+
 """
 ===============================================================================
 CODE-BY-CODE WALKTHROUGH: A = [2, 3, 1, 5] (Expected Output: 4)
